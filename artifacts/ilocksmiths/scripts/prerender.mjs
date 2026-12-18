@@ -2,7 +2,7 @@
 // dist/public/_p/<site>/<path>/index.html. vercel.json rewrites each
 // page URL to its file (by domain). The React app still takes over in the
 // browser as before.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, renameSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -44,4 +44,8 @@ for (const siteId of ["uk", "london"]) {
     count++;
   }
 }
+// Move the plain SPA shell out of the web root: if /index.html existed,
+// Vercel would serve it for "/" before our per-domain rewrites run.
+mkdirSync(join(pub, "_p"), { recursive: true });
+renameSync(join(pub, "index.html"), join(pub, "_p", "shell.html"));
 console.log(`prerendered ${count} pages`);

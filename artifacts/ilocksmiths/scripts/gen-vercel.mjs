@@ -18,7 +18,7 @@ const config = {
     { source: "/robots.txt", destination: "/robots-uk.txt" },
     ...routes.map((p) => ({ source: p, has: london, destination: file("london", p) })),
     ...routes.map((p) => ({ source: p, destination: file("uk", p) })),
-    { source: "/((?!api/).*)", destination: "/index.html" },
+    { source: "/((?!api/).*)", destination: "/_p/shell.html" },
   ],
 };
 const json = JSON.stringify(config, null, 2) + "\n";
