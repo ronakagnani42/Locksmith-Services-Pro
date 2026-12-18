@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { routes } = await import(pathToFileURL(resolve(here, "../dist/server/entry-server.js")).href);
+const { routes, londonUniqueRoutes } = await import(pathToFileURL(resolve(here, "../dist/server/entry-server.js")).href);
 const london = [{ type: "host", value: "(.*)ilocksmiths\\.london" }];
 const file = (site, p) => `/_p/${site}${p === "/" ? "" : p}/index.html`;
 
@@ -35,7 +35,9 @@ if (process.argv.includes("--check")) {
 
 // Sitemaps for each domain.
 for (const [site, origin] of [["uk", "https://ilocksmiths.uk"], ["london", "https://ilocksmiths.london"]]) {
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
+  // The .london sitemap lists only pages with London-specific text; the rest canonicalise to .uk.
+  const list = site === "london" ? londonUniqueRoutes : routes;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list
     .map((p) => `  <url><loc>${origin}${p}</loc></url>`)
     .join("\n")}\n</urlset>\n`;
   const t = resolve(here, `../public/sitemap-${site}.xml`);

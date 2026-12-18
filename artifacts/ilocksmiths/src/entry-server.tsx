@@ -7,6 +7,9 @@ import { allInstallServices } from "@/data/installServices";
 import { areas } from "@/data/areas";
 import { SITE, SITE_ID } from "@/config/site";
 import { CONTACT } from "@/config/contact";
+import { canonicalFor, LONDON_UNIQUE_PATHS } from "@/lib/canonical";
+
+export const londonUniqueRoutes = [...LONDON_UNIQUE_PATHS];
 
 export const routes = [
   "/", "/services", "/pricing", "/about", "/contact", "/order-keys", "/terms", "/areas",
@@ -19,5 +22,5 @@ export function render(path: string) {
   (globalThis as { __HEAD__?: unknown }).__HEAD__ = undefined;
   const html = renderToString(<App ssrPath={path} />);
   const head = (globalThis as { __HEAD__?: { title: string; description?: string } }).__HEAD__;
-  return { html, head, site: { id: SITE_ID, ...SITE }, telephone: CONTACT.tel.replace("tel:", ""), email: CONTACT.email };
+  return { html, head, canonical: canonicalFor(path), site: { id: SITE_ID, ...SITE }, telephone: CONTACT.tel.replace("tel:", ""), email: CONTACT.email };
 }
