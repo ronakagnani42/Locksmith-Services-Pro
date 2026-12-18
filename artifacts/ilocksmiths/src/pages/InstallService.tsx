@@ -7,7 +7,8 @@ import { QuoteForm } from "@/components/install/QuoteForm";
 import { CONTACT, whatsappLink } from "@/config/contact";
 import { areas } from "@/data/areas";
 import { googleReviews, GOOGLE_REVIEWS_URL } from "@/data/reviews";
-import type { InstallService } from "@/data/installServices";
+import { forSite, type InstallService } from "@/data/installServices";
+import { SITE_ID, bySite } from "@/config/site";
 import { usePageTitle } from "@/hooks/use-page-title";
 
 const steps = [
@@ -33,7 +34,8 @@ function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   );
 }
 
-export default function InstallServicePage({ service }: { service: InstallService }) {
+export default function InstallServicePage({ service: base }: { service: InstallService }) {
+  const service = forSite(base, SITE_ID);
   usePageTitle(`${service.title} London | Supply & Install`, `${service.tagline} Free site survey and fixed quote. Call ${CONTACT.phoneDisplay}.`);
   const priceLabel = service.priceFrom ? `From ${service.priceFrom}` : "Free quote";
 
@@ -144,7 +146,7 @@ export default function InstallServicePage({ service }: { service: InstallServic
       {/* HOW IT WORKS */}
       <section className="py-20 border-t border-white/5 bg-zinc-900/20">
         <div className="container mx-auto px-4 md:px-6">
-          <SectionHeading kicker="How it works" title="FOUR SIMPLE STEPS." />
+          <SectionHeading kicker="How it works" title={bySite({ uk: "FOUR SIMPLE STEPS.", london: "FROM SURVEY TO AFTERCARE." })} />
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {steps.map((s, i) => (
               <motion.li key={s.title} {...fade} transition={{ duration: 0.5, delay: i * 0.08 }} className="bg-zinc-900/50 border border-white/5 rounded-2xl p-6">
@@ -162,7 +164,7 @@ export default function InstallServicePage({ service }: { service: InstallServic
       <section className="py-20 border-t border-white/5">
         <div className="container mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-8">
-            <SectionHeading kicker="What we install" title="OPTIONS FOR EVERY SITE." />
+            <SectionHeading kicker="What we install" title={bySite({ uk: "OPTIONS FOR EVERY SITE.", london: "WHAT WE CAN FIT." })} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {service.types.map((t) => (
                 <div key={t.title} className="flex gap-3">
@@ -203,7 +205,7 @@ export default function InstallServicePage({ service }: { service: InstallServic
       {/* FAQ */}
       <section className="py-20 border-t border-white/5">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-          <SectionHeading kicker="Questions" title="FAQS." />
+          <SectionHeading kicker="Questions" title={bySite({ uk: "FAQS.", london: "YOUR QUESTIONS ANSWERED." })} />
           <Accordion type="single" collapsible>
             {service.faqs.map((f, i) => (
               <AccordionItem key={i} value={`f-${i}`} className="border-white/10">
@@ -218,7 +220,7 @@ export default function InstallServicePage({ service }: { service: InstallServic
       {/* AREAS */}
       <section className="py-20 border-t border-white/5 bg-zinc-900/20">
         <div className="container mx-auto px-4 md:px-6">
-          <SectionHeading kicker="Areas we cover" title={`${service.title.toUpperCase()} ACROSS LONDON.`} />
+          <SectionHeading kicker="Areas we cover" title={bySite({ uk: `${service.title.toUpperCase()} ACROSS LONDON.`, london: "WHERE WE WORK." })} />
           <div className="flex flex-wrap gap-3">
             {areas.map((a) => (
               <Link key={a.slug} href={`/areas/${a.slug}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-zinc-950 text-zinc-300 hover:text-white hover:border-white/30 text-sm transition-colors">

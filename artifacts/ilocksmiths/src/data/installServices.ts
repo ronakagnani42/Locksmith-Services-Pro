@@ -19,6 +19,8 @@ export type InstallService = {
   types: { title: string; desc: string }[];
   brands: string[];
   faqs: { q: string; a: string }[];
+  /** Different wording for ilocksmiths.london so the two domains don't compete on Google. */
+  london: Pick<InstallService, "tagline" | "intro" | "types" | "faqs" | "priceNote">;
 };
 
 export const installServices: InstallService[] = [
@@ -53,6 +55,30 @@ export const installServices: InstallService[] = [
       { q: "What happens in a power cut?", a: "Every gate we fit has a manual release, and battery backup is available so the gate keeps working during an outage." },
       { q: "Do you service gates you didn't install?", a: "Yes. We repair and service most major brands, whoever fitted them." },
     ],
+    london: {
+      tagline: "Automatic gates for London homes, mews and car parks.",
+      intro: [
+        "Getting in and out of a London driveway is easier when the gate opens itself. Our team automates existing gates and installs new electric gates for houses, mews properties, blocks of flats and business car parks across the capital.",
+        "We start with a no-charge survey to check the gate, the posts and where power can run. Then we recommend a motor and the controls you want, whether that's a phone app, a keypad or a video intercom. Once it's fitted we test every safety feature and stay on call for servicing and breakdowns.",
+      ],
+      priceNote: "Every gate is different, so we price after the free survey. You get a written, fixed price before any work is booked.",
+      types: [
+        { title: "Swing gates", desc: "Hidden in-ground motors or visible arms for one or two leaves." },
+        { title: "Sliding gates", desc: "Track-mounted motors for tight London driveways." },
+        { title: "Intercoms and keypads", desc: "Let visitors in from your phone, a keypad or a video screen." },
+        { title: "Safety checks", desc: "Photocells, safety edges and force tests at every installation." },
+        { title: "Breakdowns and maintenance", desc: "Call-outs and service visits for most gate motors." },
+        { title: "Blocks and business sites", desc: "Heavy-use gates and barriers for flats and car parks." },
+      ],
+      faqs: [
+        { q: "Can you add a motor to the gate I already have?", a: "Most solid, level gates can be automated. Our survey checks the hinges, weight and posts and tells you honestly whether yours is suitable." },
+        { q: "How much disruption is there?", a: "A standard automation kit usually takes a day or two. If cabling needs digging in, we'll explain the work and tidy up afterwards." },
+        { q: "Will the council need to approve it?", a: "Automating an existing gate rarely needs permission. New gates over a certain height, or on listed or conservation-area properties, may. We'll point out anything you should check." },
+        { q: "Is an automatic gate safe around children?", a: "Yes, when it's fitted properly. Sensors stop and reverse the gate if anything is in its path, and we test the closing force before we leave." },
+        { q: "Can I still open the gate if the power goes off?", a: "Yes. There's always a key-operated manual release, and we can add a backup battery." },
+        { q: "Someone else installed my gate. Can you still repair it?", a: "Yes. We work on most makes of gate motor, whoever fitted them." },
+      ],
+    },
   },
   {
     id: "automatic-door-arms",
@@ -85,8 +111,36 @@ export const installServices: InstallService[] = [
       { q: "How long does fitting take?", a: "A single operator is usually fitted, set up and tested in half a day to a day." },
       { q: "Do you offer maintenance contracts?", a: "Yes. Regular servicing keeps the operator safe and reliable, and we can service units we didn't install." },
     ],
+    london: {
+      tagline: "Hands-free door openers for London shops, offices and flats.",
+      intro: [
+        "A door operator lets anyone through your entrance without pulling a heavy door. It's a simple upgrade for London businesses, surgeries and residential blocks that want a step-free, accessible way in.",
+        "We fit the operator to your existing door wherever we can, so there's no need for a new entrance. After a free survey we install it, connect your choice of push buttons, sensors or access control, and safety-test it. Then we look after servicing for as long as you need.",
+      ],
+      priceNote: "The price depends on your door and how you want it to open. We confirm a fixed price after the free survey.",
+      types: [
+        { title: "Low-energy openers", desc: "Slow, safe opening for offices, clinics and accessible doors." },
+        { title: "High-traffic openers", desc: "Quicker opening for busy retail and public entrances." },
+        { title: "Buttons and sensors", desc: "Push pads, touch-free wave sensors and presence detectors." },
+        { title: "Door entry links", desc: "Connect to fobs, keypads or a building's intercom." },
+        { title: "Fire alarm links", desc: "Doors respond automatically when the alarm goes off." },
+        { title: "Servicing and call-outs", desc: "Repairs and maintenance on most operator brands." },
+      ],
+      faqs: [
+        { q: "Do I need a new door?", a: "Usually not. Most operators fit to the door and frame you already have. We check at the survey." },
+        { q: "Does an automatic opener make my entrance accessible?", a: "It's one of the biggest improvements you can make for wheelchair users and people with limited strength. We'll advise on button heights and opening speeds." },
+        { q: "What if someone wants to open it by hand?", a: "Low-energy openers can still be pushed manually and close gently afterwards." },
+        { q: "Can it link to our fire alarm?", a: "Yes. We can wire it to your fire panel so the door behaves correctly in an emergency." },
+        { q: "How quickly can it be fitted?", a: "Most single doors are done within a day, often in a morning." },
+        { q: "Do you look after operators long term?", a: "Yes. We offer regular service visits and repair call-outs, including on units fitted by others." },
+      ],
+    },
   },
 ];
 
 export const findInstallService = (id: string | undefined) =>
   installServices.find((s) => s.id === id);
+
+/** The service with the wording for the current domain applied. */
+export const forSite = (s: InstallService, site: "uk" | "london"): InstallService =>
+  site === "london" ? { ...s, ...s.london } : s;
