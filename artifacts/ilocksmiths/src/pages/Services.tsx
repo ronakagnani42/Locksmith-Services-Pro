@@ -4,9 +4,9 @@ import { Link } from "wouter";
 import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { services } from "@/data/services";
-import { installServices } from "@/data/installServices";
+import { allInstallServices } from "@/data/installServices";
 
-const allServices: { id: string; title: string; icon: typeof services[number]["icon"]; shortDesc: string; priceFrom: string | null }[] = [...services, ...installServices];
+const allServices: { id: string; title: string; icon: typeof services[number]["icon"]; shortDesc: string; priceFrom: string | null }[] = [...services, ...allInstallServices];
 
 export default function Services() {
   usePageTitle('Locksmith Services', 'Emergency lockouts, lock repairs, UPVC and composite doors, security upgrades, gate automation and automatic doors across London.');

@@ -6,7 +6,7 @@ import { usePageTitle } from "@/hooks/use-page-title";
 
 export default function OrderThankYou() {
   usePageTitle("Order Confirmed");
-  const ref = new URLSearchParams(window.location.search).get("ref");
+  const ref = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("ref");
   return (
     <div className="w-full bg-zinc-950 min-h-[70vh] flex items-center">
       <div className="container mx-auto px-4 md:px-6 max-w-2xl text-center py-20">

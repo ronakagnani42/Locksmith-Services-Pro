@@ -8,6 +8,10 @@ function setMeta(selector: string, attr: string, value: string, create: () => HT
 }
 
 export function usePageTitle(title: string, description?: string) {
+  // During prerendering there is no document: record the head for the HTML file.
+  if (typeof document === "undefined") {
+    (globalThis as { __HEAD__?: unknown }).__HEAD__ = { title: `${title} | ${SITE.name}`, description };
+  }
   useEffect(() => {
     document.title = `${title} | ${SITE.name}`;
     const url = `${SITE.origin}${window.location.pathname}`;

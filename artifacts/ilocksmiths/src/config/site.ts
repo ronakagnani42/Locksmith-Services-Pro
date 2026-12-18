@@ -4,7 +4,10 @@ export type SiteId = "uk" | "london";
 
 const host = typeof window !== "undefined" ? window.location.hostname : "";
 
-export const SITE_ID: SiteId = host.endsWith("ilocksmiths.london") ? "london" : "uk";
+// The prerender script (scripts/prerender.mjs) forces the site via a global.
+const forced = (globalThis as { __SITE_ID__?: SiteId }).__SITE_ID__;
+
+export const SITE_ID: SiteId = forced ?? (host.endsWith("ilocksmiths.london") ? "london" : "uk");
 
 export const SITE = {
   uk: { origin: "https://ilocksmiths.uk", name: "iLocksmiths" },
