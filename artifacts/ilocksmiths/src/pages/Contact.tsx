@@ -64,7 +64,11 @@ export default function Contact() {
           form.reset();
         },
         onError: () => {
-          toast.error("Failed to send request. Please call us directly.");
+          // The /api server isn't deployed on Vercel yet, so fall back to
+          // WhatsApp with the request filled in rather than losing the lead.
+          const text = `Hi, I'd like to request: ${data.service.replace(/-/g, " ")}\nName: ${data.name}\nPhone: ${data.phone}${data.email ? `\nEmail: ${data.email}` : ""}${data.message ? `\n${data.message}` : ""}`;
+          toast("Opening WhatsApp so you can send your request to us directly.");
+          window.open(whatsappLink(text), "_blank", "noopener");
         },
       }
     );
