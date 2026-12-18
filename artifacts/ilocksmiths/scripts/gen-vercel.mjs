@@ -22,7 +22,8 @@ const config = {
   ],
 };
 const json = JSON.stringify(config, null, 2) + "\n";
-const targets = [resolve(here, "../vercel.json"), resolve(here, "../../../vercel.json")];
+// Vercel builds from artifacts/ilocksmiths (the project's Root Directory).
+const targets = [resolve(here, "../vercel.json")];
 
 if (process.argv.includes("--check")) {
   for (const t of targets) {
