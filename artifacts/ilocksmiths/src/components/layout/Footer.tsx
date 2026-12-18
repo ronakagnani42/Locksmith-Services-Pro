@@ -1,3 +1,4 @@
+import { CONTACT, whatsappLink } from "@/config/contact";
 import { Link } from "wouter";
 import { Phone, Mail, MessageSquare, MapPin } from "lucide-react";
 
@@ -25,7 +26,9 @@ export function Footer() {
             <h4 className="text-white font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-4 text-sm text-zinc-400">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li><Link href="/areas" className="hover:text-white transition-colors">Areas We Cover</Link></li>
               <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
@@ -39,6 +42,8 @@ export function Footer() {
               <li><Link href="/services/lock-repair" className="hover:text-white transition-colors">Lock Repairs</Link></li>
               <li><Link href="/services/upvc-door" className="hover:text-white transition-colors">UPVC Doors</Link></li>
               <li><Link href="/services/security-upgrade" className="hover:text-white transition-colors">Security Upgrades</Link></li>
+              <li><Link href="/services/gate-automation" className="hover:text-white transition-colors">Gate Automation</Link></li>
+              <li><Link href="/services/automatic-door-arms" className="hover:text-white transition-colors">Automatic Door Arms</Link></li>
             </ul>
           </div>
 
@@ -48,11 +53,11 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-zinc-400">
               <li className="flex items-start gap-3">
                 <Phone className="h-5 w-5 text-zinc-300 shrink-0" />
-                <a href="tel:+443300545911" className="hover:text-white transition-colors">0330 054 5911</a>
+                <a href={CONTACT.tel} className="hover:text-white transition-colors">{CONTACT.phoneDisplay}</a>
               </li>
               <li className="flex items-start gap-3">
                 <MessageSquare className="h-5 w-5 text-zinc-300 shrink-0" />
-                <a href="https://wa.me/443300545911" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">WhatsApp Us</a>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">WhatsApp Us</a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-5 w-5 text-zinc-300 shrink-0" />

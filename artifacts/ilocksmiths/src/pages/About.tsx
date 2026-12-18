@@ -1,7 +1,9 @@
+import { usePageTitle } from "@/hooks/use-page-title";
 import { motion } from "framer-motion";
 import { ShieldCheck, MapPin, Clock, Award } from "lucide-react";
 
 export default function About() {
+  usePageTitle('About Us', 'iLocksmiths is a 24/7 London locksmith covering every Greater London borough with vetted, insured technicians.');
   return (
     <div className="w-full bg-zinc-950 min-h-screen">
       {/* Hero */}

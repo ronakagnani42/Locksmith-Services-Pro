@@ -1,3 +1,5 @@
+import { usePageTitle } from "@/hooks/use-page-title";
+import { CONTACT, whatsappLink } from "@/config/contact";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,6 +40,7 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export default function Contact() {
+  usePageTitle('Contact Us', 'Call, WhatsApp or send a request to iLocksmiths. Available 24/7 across Greater London.');
   const submitContact = useSubmitContact();
 
   const form = useForm<ContactFormValues>({
@@ -61,7 +64,11 @@ export default function Contact() {
           form.reset();
         },
         onError: () => {
-          toast.error("Failed to send request. Please call us directly.");
+          // The /api server isn't deployed on Vercel yet, so fall back to
+          // WhatsApp with the request filled in rather than losing the lead.
+          const text = `Hi, I'd like to request: ${data.service.replace(/-/g, " ")}\nName: ${data.name}\nPhone: ${data.phone}${data.email ? `\nEmail: ${data.email}` : ""}${data.message ? `\n${data.message}` : ""}`;
+          toast("Opening WhatsApp so you can send your request to us directly.");
+          window.open(whatsappLink(text), "_blank", "noopener");
         },
       }
     );
@@ -98,8 +105,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-white mb-2">Call Us (24/7)</h3>
-                  <a href="tel:+443300545911" className="text-2xl text-zinc-300 hover:text-white font-medium transition-colors">
-                    0330 054 5911
+                  <a href={CONTACT.tel} className="text-2xl text-zinc-300 hover:text-white font-medium transition-colors">
+                    {CONTACT.phoneDisplay}
                   </a>
                   <p className="text-zinc-500 text-sm mt-1">Average response time: 30 mins</p>
                 </div>

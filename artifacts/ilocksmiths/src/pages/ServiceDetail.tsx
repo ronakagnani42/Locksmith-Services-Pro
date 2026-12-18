@@ -1,12 +1,23 @@
+import { usePageTitle } from "@/hooks/use-page-title";
+import { CONTACT, whatsappLink } from "@/config/contact";
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, PhoneCall } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
+import { findInstallService } from "@/data/installServices";
+import InstallServicePage from "@/pages/InstallService";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const install = findInstallService(slug);
+  if (install) return <InstallServicePage key={install.id} service={install} />;
+  return <LocksmithServiceDetail slug={slug} />;
+}
+
+function LocksmithServiceDetail({ slug }: { slug: string | undefined }) {
   const service = services.find(s => s.id === slug);
+  usePageTitle(service ? `${service.title} in London` : "Service Not Found", service?.shortDesc);
 
   if (!service) {
     return (
@@ -73,7 +84,7 @@ export default function ServiceDetail() {
               </div>
               
               <div className="space-y-4">
-                <a href="tel:+447340041444" className="block w-full">
+                <a href={CONTACT.tel} className="block w-full">
                   <Button size="lg" className="w-full h-14 bg-white text-zinc-950 hover:bg-zinc-200 font-bold text-lg">
                     <PhoneCall className="mr-2 w-5 h-5" />
                     Call Now

@@ -1,3 +1,5 @@
+import { usePageTitle } from "@/hooks/use-page-title";
+import { CONTACT, whatsappLink } from "@/config/contact";
 import { useRef } from "react";
 import { Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -65,6 +67,7 @@ const stagger = {
 };
 
 export default function Home() {
+  usePageTitle('24/7 Emergency Locksmith', '24/7 emergency locksmith across London. Lockouts, lock repairs, UPVC doors and security upgrades. Around 30-minute response, no call-out fee.');
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
@@ -161,17 +164,17 @@ export default function Home() {
               custom={4}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <a href="tel:+443300545911" className="w-full sm:w-auto">
+              <a href={CONTACT.tel} className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   className="w-full h-14 px-8 text-base font-bold bg-white text-zinc-950 hover:bg-zinc-100 hover:scale-105 transition-all duration-200 shadow-lg shadow-white/10"
                 >
                   <PhoneCall className="mr-2 h-5 w-5" />
-                  Call 0330 054 5911
+                  Call {CONTACT.phoneDisplay}
                 </Button>
               </a>
               <a
-                href="https://wa.me/443300545911?text=Hi%2C+I+need+a+locksmith+urgently"
+                href={whatsappLink("Hi, I need a locksmith urgently")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto"
@@ -507,17 +510,17 @@ export default function Home() {
               custom={3}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <a href="tel:+443300545911">
+              <a href={CONTACT.tel}>
                 <Button
                   size="lg"
                   className="h-16 px-12 text-xl font-bold bg-zinc-950 text-white hover:bg-zinc-800 hover:scale-105 transition-all duration-200 shadow-2xl"
                 >
                   <PhoneCall className="mr-3 h-6 w-6" />
-                  Call Now: 0330 054 5911
+                  Call Now: {CONTACT.phoneDisplay}
                 </Button>
               </a>
               <a
-                href="https://wa.me/443300545911"
+                href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -1,3 +1,4 @@
+import { usePageTitle } from "@/hooks/use-page-title";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,7 @@ const pricingTiers = [
 ];
 
 export default function Pricing() {
+  usePageTitle('Pricing', 'Clear locksmith prices in London with no call-out fee. Fixed quote agreed before any work starts.');
   return (
     <div className="w-full bg-zinc-950 min-h-screen pt-12 pb-32">
       <div className="container mx-auto px-4 md:px-6">
