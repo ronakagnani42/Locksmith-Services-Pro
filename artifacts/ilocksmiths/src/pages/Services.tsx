@@ -4,6 +4,9 @@ import { Link } from "wouter";
 import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { services } from "@/data/services";
+import { installServices } from "@/data/installServices";
+
+const allServices: { id: string; title: string; icon: typeof services[number]["icon"]; shortDesc: string; priceFrom: string | null }[] = [...services, ...installServices];
 
 export default function Services() {
   usePageTitle('Locksmith Services', 'Emergency lockouts, lock repairs, UPVC and composite doors, security upgrades, gate automation and automatic doors across London.');
@@ -26,7 +29,7 @@ export default function Services() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6">
-          {services.map((service, i) => (
+          {allServices.map((service, i) => (
             <motion.div
               key={service.id}
               initial={{ opacity: 0, y: 20 }}
@@ -44,7 +47,7 @@ export default function Services() {
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                           <h2 className="text-3xl font-bold text-white">{service.title}</h2>
                           <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/5 text-sm font-medium text-zinc-300 whitespace-nowrap">
-                            From {service.priceFrom}
+                            {service.priceFrom ? `From ${service.priceFrom}` : "Free survey & quote"}
                           </div>
                         </div>
                         <p className="text-lg text-zinc-400 font-light mb-8 max-w-2xl">{service.shortDesc}</p>

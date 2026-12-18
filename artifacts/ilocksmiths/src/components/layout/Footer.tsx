@@ -28,6 +28,7 @@ export function Footer() {
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li><Link href="/areas" className="hover:text-white transition-colors">Areas We Cover</Link></li>
               <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
@@ -41,6 +42,8 @@ export function Footer() {
               <li><Link href="/services/lock-repair" className="hover:text-white transition-colors">Lock Repairs</Link></li>
               <li><Link href="/services/upvc-door" className="hover:text-white transition-colors">UPVC Doors</Link></li>
               <li><Link href="/services/security-upgrade" className="hover:text-white transition-colors">Security Upgrades</Link></li>
+              <li><Link href="/services/gate-automation" className="hover:text-white transition-colors">Gate Automation</Link></li>
+              <li><Link href="/services/automatic-door-arms" className="hover:text-white transition-colors">Automatic Door Arms</Link></li>
             </ul>
           </div>
 
