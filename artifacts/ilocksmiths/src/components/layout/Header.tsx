@@ -5,8 +5,8 @@ import { Menu, X, Phone, MessageSquare, ChevronDown } from "lucide-react";
 import { services } from "@/data/services";
 import { installServices } from "@/data/installServices";
 
-const NAV = ["Home", "Services", "Areas", "Pricing", "About", "Contact"];
-const navHref = (item: string) => (item === "Home" ? "/" : `/${item.toLowerCase()}`);
+const NAV = ["Home", "Services", "Order Keys", "Areas", "Pricing", "About", "Contact"];
+const navHref = (item: string) => (item === "Home" ? "/" : `/${item.toLowerCase().replace(/ /g, "-")}`);
 const menuGroups = [
   { title: "Locksmith", items: services },
   { title: "Supply & install", items: installServices },
@@ -44,7 +44,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7">
           {NAV.map((item) =>
             item === "Services" ? (
               <div key={item} className="relative group/menu">
@@ -90,11 +90,11 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <a href={CONTACT.tel}>
             <Button
               variant="ghost"
-              className="text-zinc-300 hover:text-white hover:bg-white/5 border border-white/10 hidden lg:flex"
+              className="text-zinc-300 hover:text-white hover:bg-white/5 border border-white/10 hidden xl:flex"
             >
               <Phone className="mr-2 h-4 w-4" />
               {CONTACT.phoneDisplay}
@@ -110,7 +110,7 @@ export function Header() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white p-2"
+          className="lg:hidden text-white p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenuOpen}
@@ -128,7 +128,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden overflow-hidden bg-zinc-950/95 backdrop-blur-xl border-b border-white/10"
+            className="lg:hidden overflow-hidden bg-zinc-950/95 backdrop-blur-xl border-b border-white/10"
           >
             <div className="p-4 flex flex-col gap-1">
               {NAV.map((item) => (

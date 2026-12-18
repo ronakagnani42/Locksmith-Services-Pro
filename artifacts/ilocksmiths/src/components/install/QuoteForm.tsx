@@ -4,11 +4,11 @@ import { Camera, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { whatsappLink } from "@/config/contact";
+import { compressImage } from "@/lib/compress-image";
 
-// Where quote requests (with photos) are POSTed as multipart/form-data.
-// Until this is set, the form opens WhatsApp with the details filled in
-// and asks the customer to attach their photo there.
-const QUOTE_ENDPOINT = import.meta.env.VITE_QUOTE_ENDPOINT as string | undefined;
+// Quote requests (with photos) are emailed to the shop by /api/quote.
+// If that isn't available, the form opens WhatsApp with the details filled in.
+const QUOTE_ENDPOINT = "/api/quote";
 
 const UK_POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 const MAX_PHOTO_MB = 10;
@@ -35,11 +35,10 @@ export function QuoteForm({ service }: { service: string }) {
     ev.preventDefault();
     if (!validate()) return;
 
-    if (!QUOTE_ENDPOINT) {
+    const openWhatsApp = () => {
       const text = `Hi, I'd like a free quote for ${service}.\nName: ${name}\nPhone: ${phone}\nPostcode: ${postcode.toUpperCase()}${photos.length ? "\n(I'll attach my photos here)" : ""}`;
       window.open(whatsappLink(text), "_blank", "noopener");
-      return;
-    }
+    };
 
     setSending(true);
     try {
@@ -48,13 +47,17 @@ export function QuoteForm({ service }: { service: string }) {
       body.append("name", name);
       body.append("phone", phone);
       body.append("postcode", postcode.toUpperCase());
-      photos.forEach((p) => body.append("photos", p));
+      for (const p of photos) {
+        const b64 = await compressImage(p);
+        body.append("photos", new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: "image/jpeg" }), p.name.replace(/\.\w+$/, "") + ".jpg");
+      }
       const res = await fetch(QUOTE_ENDPOINT, { method: "POST", body });
       if (!res.ok) throw new Error(String(res.status));
       toast.success("Thanks! We'll call you shortly to book your free survey.");
       setName(""); setPhone(""); setPostcode(""); setPhotos([]);
     } catch {
-      toast.error("Sorry, that didn't send. Please call or WhatsApp us instead.");
+      toast("Opening WhatsApp so you can send your request to us directly.");
+      openWhatsApp();
     } finally {
       setSending(false);
     }

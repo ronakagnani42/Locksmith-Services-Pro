@@ -13,6 +13,9 @@ import Pricing from "@/pages/Pricing";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import { AreasIndex, AreaPage } from "@/pages/Areas";
+import OrderKeys from "@/pages/OrderKeys";
+import OrderThankYou from "@/pages/OrderThankYou";
+import Terms from "@/pages/Terms";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +46,9 @@ function Router() {
             <Route path="/pricing" component={Pricing} />
             <Route path="/about" component={About} />
             <Route path="/contact" component={Contact} />
+            <Route path="/order-keys" component={OrderKeys} />
+            <Route path="/order-keys/thank-you" component={OrderThankYou} />
+            <Route path="/terms" component={Terms} />
             <Route path="/areas" component={AreasIndex} />
             <Route path="/areas/:slug" component={AreaPage} />
             <Route component={NotFound} />
