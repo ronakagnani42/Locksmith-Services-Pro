@@ -4,12 +4,12 @@ import { MapPin, PhoneCall, MessageSquare, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { areas } from "@/data/areas";
 import { services } from "@/data/services";
-import { installServices } from "@/data/installServices";
+import { allInstallServices } from "@/data/installServices";
 import { CONTACT, whatsappLink } from "@/config/contact";
 import { usePageTitle } from "@/hooks/use-page-title";
 import NotFound from "@/pages/not-found";
 
-const allServices = [...services, ...installServices];
+const allServices = [...services, ...allInstallServices];
 
 export function AreasIndex() {
   usePageTitle("Areas We Cover", "iLocksmiths covers every Greater London borough, 24/7, for locksmith services, gate automation and automatic doors.");

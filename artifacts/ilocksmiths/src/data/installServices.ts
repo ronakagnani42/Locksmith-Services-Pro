@@ -26,7 +26,7 @@ export type InstallService = {
 export const installServices: InstallService[] = [
   {
     id: "gate-automation",
-    title: "Gate Automation",
+    title: "Automatic Gates & Barriers",
     icon: Fence,
     shortDesc: "Electric gates supplied, fitted and maintained.",
     tagline: "Electric gates, supplied and installed across London.",
@@ -138,8 +138,13 @@ export const installServices: InstallService[] = [
   },
 ];
 
+import { extraInstallServices } from "./installServicesExtra";
+
+/** All supply & install pages (used by menus, listings and routing). */
+export const allInstallServices: InstallService[] = [...installServices, ...extraInstallServices];
+
 export const findInstallService = (id: string | undefined) =>
-  installServices.find((s) => s.id === id);
+  allInstallServices.find((s) => s.id === id);
 
 /** The service with the wording for the current domain applied. */
 export const forSite = (s: InstallService, site: "uk" | "london"): InstallService =>

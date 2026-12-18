@@ -3,5 +3,5 @@ import App from "./App";
 import "./index.css";
 import { injectLocalBusinessSchema } from "@/lib/structured-data";
 
-injectLocalBusinessSchema();
+if (!document.querySelector("script[data-prerendered]")) injectLocalBusinessSchema();
 createRoot(document.getElementById("root")!).render(<App />);

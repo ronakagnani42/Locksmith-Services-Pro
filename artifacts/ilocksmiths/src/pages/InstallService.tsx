@@ -7,7 +7,7 @@ import { QuoteForm } from "@/components/install/QuoteForm";
 import { CONTACT, whatsappLink } from "@/config/contact";
 import { areas } from "@/data/areas";
 import { googleReviews, GOOGLE_REVIEWS_URL } from "@/data/reviews";
-import { forSite, type InstallService } from "@/data/installServices";
+import { forSite, allInstallServices, type InstallService } from "@/data/installServices";
 import { SITE_ID, bySite } from "@/config/site";
 import { usePageTitle } from "@/hooks/use-page-title";
 
@@ -88,7 +88,7 @@ export default function InstallServicePage({ service: base }: { service: Install
           <motion.div {...fade} className="lg:col-span-5 bg-white text-zinc-950 rounded-2xl p-8">
             <ClipboardCheck className="w-10 h-10 mb-4" strokeWidth={1.5} />
             <h3 className="text-2xl font-black mb-3">Free site survey</h3>
-            <p className="text-zinc-600 mb-6">An engineer visits, checks your {service.id === "gate-automation" ? "gate, posts and power supply" : "door, frame and power supply"}, and gives you a fixed written quote. No charge and no obligation.</p>
+            <p className="text-zinc-600 mb-6">An engineer visits, checks your {/gate|barrier|intercom/.test(service.id) ? "gate, posts and power supply" : "door, frame and power supply"}, and gives you a fixed written quote. No charge and no obligation.</p>
             <a href={CONTACT.tel}>
               <Button className="w-full h-12 bg-zinc-950 text-white hover:bg-zinc-800 font-bold">Book my free survey</Button>
             </a>
@@ -214,6 +214,24 @@ export default function InstallServicePage({ service: base }: { service: Install
               </AccordionItem>
             ))}
           </Accordion>
+        </div>
+      </section>
+
+      {/* RELATED SERVICES */}
+      <section className="py-20 border-t border-white/5">
+        <div className="container mx-auto px-4 md:px-6">
+          <SectionHeading kicker="Related services" title={bySite({ uk: "MORE GATE & DOOR SERVICES.", london: "WE CAN ALSO HELP WITH." })} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {allInstallServices.filter((s) => s.id !== service.id).map((s) => (
+              <Link key={s.id} href={`/services/${s.id}`} className="flex items-start gap-3 bg-zinc-900/40 border border-white/5 hover:border-white/20 rounded-xl p-4 transition-colors">
+                <s.icon className="w-6 h-6 text-white shrink-0" strokeWidth={1.5} />
+                <span>
+                  <span className="block font-semibold text-white text-sm">{s.title}</span>
+                  <span className="block text-xs text-zinc-500">{s.shortDesc}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

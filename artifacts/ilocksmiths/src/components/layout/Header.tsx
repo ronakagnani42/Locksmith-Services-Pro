@@ -3,13 +3,14 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Menu, X, Phone, MessageSquare, ChevronDown } from "lucide-react";
 import { services } from "@/data/services";
-import { installServices } from "@/data/installServices";
+import { allInstallServices, findInstallService } from "@/data/installServices";
 
 const NAV = ["Home", "Services", "Order Keys", "Areas", "Pricing", "About", "Contact"];
 const navHref = (item: string) => (item === "Home" ? "/" : `/${item.toLowerCase().replace(/ /g, "-")}`);
 const menuGroups = [
   { title: "Locksmith", items: services },
-  { title: "Supply & install", items: installServices },
+  { title: "Gates & barriers", items: ["gate-automation", "sliding-gates", "swing-gates", "arm-barriers", "intercom-access-control"].map((id) => findInstallService(id)!) },
+  { title: "Doors & servicing", items: ["automatic-doors", "automatic-door-arms", "gate-door-repair", "maintenance-contracts"].map((id) => findInstallService(id)!) },
 ];
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -55,7 +56,7 @@ export function Header() {
                   Services <ChevronDown className="w-3.5 h-3.5 group-hover/menu:rotate-180 transition-transform" />
                 </Link>
                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 invisible opacity-0 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100 transition-all duration-200">
-                  <div className="grid grid-cols-2 gap-8 w-[34rem] bg-zinc-950/95 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl">
+                  <div className="grid grid-cols-3 gap-6 w-[56rem] bg-zinc-950/95 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl">
                     {menuGroups.map((g) => (
                       <div key={g.title}>
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 mb-3">{g.title}</p>
@@ -142,7 +143,7 @@ export function Header() {
                   </Link>
                   {item === "Services" && (
                     <div className="pl-4 border-l border-white/10 ml-3 mb-1">
-                      {[...services, ...installServices].map((s) => (
+                      {[...services, ...allInstallServices].map((s) => (
                         <Link
                           key={s.id}
                           href={`/services/${s.id}`}
