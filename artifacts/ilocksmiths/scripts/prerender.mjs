@@ -19,9 +19,9 @@ for (const siteId of ["uk", "london"]) {
   // A fresh module instance per site, so SITE_ID is re-evaluated.
   const mod = await import(`${serverEntry}?site=${siteId}`);
   for (const path of mod.routes) {
-    const { html, head, site, telephone, email } = mod.render(path);
+    const { html, head, canonical, site, telephone, email } = mod.render(path);
     if (!head?.title) throw new Error(`No title for ${path}`);
-    const url = `${site.origin}${path === "/" ? "/" : path}`;
+    const url = canonical;
     const schema = {
       "@context": "https://schema.org", "@type": "Locksmith", name: site.name, url: `${site.origin}/`,
       logo: `${site.origin}/logo.png`, image: `${site.origin}/opengraph.jpg`, telephone, email, priceRange: "££",
