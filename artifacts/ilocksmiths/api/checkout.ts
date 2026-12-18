@@ -113,6 +113,7 @@ export async function POST(request: Request) {
         },
       ],
       phone_number_collection: { enabled: true },
+      adaptive_pricing: { enabled: false },
       custom_text: {
         submit: { message: `Order ${orderRef}. By paying you agree to our terms and refund policy: ${origin}/terms` },
       },
