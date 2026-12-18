@@ -1,3 +1,4 @@
+import { CONTACT, whatsappLink } from "@/config/contact";
 import { useState, useEffect } from "react";
 import { MessageSquare } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -26,12 +27,12 @@ export function WhatsAppButton() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="hidden md:block fixed bottom-6 right-6 z-50">
       <TooltipProvider>
         <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
           <TooltipTrigger asChild>
             <a 
-              href="https://wa.me/447340041444" 
+              href={whatsappLink()} 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:scale-110 transition-transform duration-300 relative group"

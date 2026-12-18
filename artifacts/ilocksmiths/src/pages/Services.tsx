@@ -1,3 +1,4 @@
+import { usePageTitle } from "@/hooks/use-page-title";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronRight } from "lucide-react";
@@ -5,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { services } from "@/data/services";
 
 export default function Services() {
+  usePageTitle('Locksmith Services', 'Emergency lockouts, lock repairs, UPVC and composite doors, security upgrades, gate automation and automatic doors across London.');
   return (
     <div className="w-full bg-zinc-950 min-h-screen pt-12 pb-32">
       <div className="container mx-auto px-4 md:px-6">

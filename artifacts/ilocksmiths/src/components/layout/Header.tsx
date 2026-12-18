@@ -1,3 +1,4 @@
+import { CONTACT, whatsappLink } from "@/config/contact";
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Menu, X, Phone, MessageSquare } from "lucide-react";
@@ -48,16 +49,16 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-          <a href="tel:+443300545911">
+          <a href={CONTACT.tel}>
             <Button
               variant="ghost"
               className="text-zinc-300 hover:text-white hover:bg-white/5 border border-white/10 hidden lg:flex"
             >
               <Phone className="mr-2 h-4 w-4" />
-              0330 054 5911
+              {CONTACT.phoneDisplay}
             </Button>
           </a>
-          <a href="https://wa.me/443300545911" target="_blank" rel="noopener noreferrer">
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
             <Button className="bg-white text-zinc-950 hover:bg-zinc-100 font-semibold">
               <MessageSquare className="mr-2 h-4 w-4" />
               WhatsApp
@@ -69,6 +70,8 @@ export function Header() {
         <button
           className="md:hidden text-white p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
           data-testid="button-mobile-menu"
         >
           {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -97,13 +100,13 @@ export function Header() {
                 </Link>
               ))}
               <div className="flex flex-col gap-2 pt-4 border-t border-white/10">
-                <a href="tel:+443300545911" className="w-full">
+                <a href={CONTACT.tel} className="w-full">
                   <Button variant="outline" className="w-full border-white/10 text-white hover:bg-white/5">
                     <Phone className="mr-2 h-4 w-4" />
                     Call Us Now
                   </Button>
                 </a>
-                <a href="https://wa.me/443300545911" target="_blank" rel="noopener noreferrer" className="w-full">
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="w-full">
                   <Button className="w-full bg-white text-zinc-950 font-semibold">
                     <MessageSquare className="mr-2 h-4 w-4" />
                     WhatsApp

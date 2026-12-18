@@ -1,3 +1,5 @@
+import { usePageTitle } from "@/hooks/use-page-title";
+import { CONTACT, whatsappLink } from "@/config/contact";
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, PhoneCall } from "lucide-react";
@@ -7,6 +9,7 @@ import { services } from "@/data/services";
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
   const service = services.find(s => s.id === slug);
+  usePageTitle(service ? `${service.title} in London` : "Service Not Found", service?.shortDesc);
 
   if (!service) {
     return (
@@ -73,7 +76,7 @@ export default function ServiceDetail() {
               </div>
               
               <div className="space-y-4">
-                <a href="tel:+447340041444" className="block w-full">
+                <a href={CONTACT.tel} className="block w-full">
                   <Button size="lg" className="w-full h-14 bg-white text-zinc-950 hover:bg-zinc-200 font-bold text-lg">
                     <PhoneCall className="mr-2 w-5 h-5" />
                     Call Now
