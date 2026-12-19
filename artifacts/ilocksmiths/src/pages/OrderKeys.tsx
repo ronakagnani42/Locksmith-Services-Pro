@@ -148,7 +148,7 @@ export default function OrderKeys() {
           </div>
           <div className="md:col-span-5">
             {ABS_KEY_IMAGE ? (
-              <img src={ABS_KEY_IMAGE} alt="Illustration of an ABS master series key" className="w-full max-h-72 object-contain rounded-2xl bg-white p-6" />
+              <img src={ABS_KEY_IMAGE} alt="ABS master series key" width={921} height={1000} className="w-full h-72 md:h-96 object-contain rounded-2xl bg-[#444446]" />
             ) : (
               <div className="w-full h-56 rounded-2xl border border-white/10 bg-gradient-to-br from-zinc-800 to-zinc-900 flex flex-col items-center justify-center gap-3" role="img" aria-label="ABS master series key">
                 <KeyRound className="w-20 h-20 text-white" strokeWidth={1.25} />
