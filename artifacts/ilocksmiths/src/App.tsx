@@ -32,12 +32,18 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
   );
 }
 
+function scrollToTop() {
+  // "instant" overrides the smooth scrolling set on <html> in index.css.
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+}
+
 function Router() {
   const [location] = useLocation();
 
   return (
     <Layout>
-      <AnimatePresence mode="wait">
+      {/* Start each new page at the top. Runs once the old page has faded out. */}
+      <AnimatePresence mode="wait" onExitComplete={scrollToTop}>
         <PageWrapper key={location}>
           <Switch>
             <Route path="/" component={Home} />
