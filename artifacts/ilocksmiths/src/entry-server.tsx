@@ -7,16 +7,20 @@ import { allInstallServices } from "@/data/installServices";
 import { areas } from "@/data/areas";
 import { SITE, SITE_ID } from "@/config/site";
 import { CONTACT } from "@/config/contact";
-import { canonicalFor, LONDON_UNIQUE_PATHS } from "@/lib/canonical";
+import { canonicalFor, LONDON_UNIQUE_PATHS, LONDON_PRIMARY_PATHS } from "@/lib/canonical";
 
-export const londonUniqueRoutes = [...LONDON_UNIQUE_PATHS];
+/** Pages listed in the .london sitemap. */
+export const londonUniqueRoutes = [...LONDON_PRIMARY_PATHS, ...LONDON_UNIQUE_PATHS];
 
 export const routes = [
-  "/", "/services", "/pricing", "/about", "/contact", "/order-keys", "/terms", "/areas",
+  "/", "/services", "/pricing", "/about", "/contact", "/order-abs-master-keys", "/terms", "/privacy", "/areas",
   ...services.map((s) => `/services/${s.id}`),
   ...allInstallServices.map((s) => `/services/${s.id}`),
   ...areas.map((a) => `/areas/${a.slug}`),
 ];
+
+/** Pages listed in the .uk sitemap (everything except pages whose main address is .london). */
+export const ukSitemapRoutes = () => routes.filter((p) => !LONDON_PRIMARY_PATHS.has(p));
 
 export function render(path: string) {
   (globalThis as { __HEAD__?: unknown }).__HEAD__ = undefined;

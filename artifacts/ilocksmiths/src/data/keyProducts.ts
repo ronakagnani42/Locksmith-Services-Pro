@@ -1,66 +1,33 @@
-// Key ordering catalogue. Used by the order page AND by the server
-// (api/checkout.ts), which always prices from this file, never from
-// the browser. Keep this file free of React/icon imports.
+// ABS master series key ordering. Used by the order page AND by the server
+// (api/checkout.ts), which always prices from this file, never from the browser.
+// Keep this file free of React/icon imports.
 //
-// ⚠️ PRICES ARE PLACEHOLDERS until the client confirms them.
+// We only supply keys for ABS master series systems installed by iLocksmiths.
 
-export type KeyProductId = "house-key" | "car-key" | "fob" | "cylinder";
+export const ORDER_PATH = "/order-abs-master-keys";
 
-export type KeyProduct = {
-  id: KeyProductId;
-  name: string;
-  description: string;
-  /** Price per item in pence (GBP). */
-  pricePence: number;
-  /** Ask for vehicle make / model / year. */
-  vehicle: boolean;
-  /** Ask for door/lock details (e.g. cylinder size). */
-  lockDetails: boolean;
-  maxQty: number;
-};
+/** Key price before VAT, in pence. */
+export const KEY_NET_PENCE = 1500;
+/** VAT on one key, in pence (20%). */
+export const KEY_VAT_PENCE = 300;
+/** Key price including VAT, in pence. */
+export const KEY_PRICE_PENCE = KEY_NET_PENCE + KEY_VAT_PENCE;
+/** Delivery per order, including VAT, in pence. Delivery only, no collection. */
+export const DELIVERY_PENCE = 1000;
+export const MAX_KEYS = 20;
 
-export const KEY_PRODUCTS: KeyProduct[] = [
-  {
-    id: "house-key",
-    name: "House key copy",
-    description: "Cut to code or from a photo of your key. Standard and high-security keys.",
-    pricePence: 1500,
-    vehicle: false,
-    lockDetails: false,
-    maxQty: 10,
-  },
-  {
-    id: "car-key",
-    name: "Car key",
-    description: "Replacement or spare car key, cut and programmed to your vehicle.",
-    pricePence: 14900,
-    vehicle: true,
-    lockDetails: false,
-    maxQty: 3,
-  },
-  {
-    id: "fob",
-    name: "Fob or remote",
-    description: "Door entry fobs, garage and gate remotes, and car key fobs.",
-    pricePence: 3500,
-    vehicle: false,
-    lockDetails: false,
-    maxQty: 10,
-  },
-  {
-    id: "cylinder",
-    name: "Lock cylinder",
-    description: "Anti-snap euro cylinder supplied with keys. Tell us the size or send a photo.",
-    pricePence: 4500,
-    vehicle: false,
-    lockDetails: true,
-    maxQty: 5,
-  },
-];
+export const KEY_TYPES = [
+  { id: "user", name: "User key", hint: "Opens only its own door." },
+  { id: "sub-master", name: "Sub-master key", hint: "Opens a group of doors." },
+  { id: "master", name: "Master key", hint: "Opens every door on the system." },
+] as const;
+export type KeyTypeId = (typeof KEY_TYPES)[number]["id"];
 
-/** Flat delivery charge in pence (tracked UK delivery). */
-export const DELIVERY_PENCE = 495;
+export const findKeyType = (id: string) => KEY_TYPES.find((t) => t.id === id);
 
-export const findKeyProduct = (id: string) => KEY_PRODUCTS.find((p) => p.id === id);
+export const orderTotalPence = (quantity: number) => KEY_PRICE_PENCE * quantity + DELIVERY_PENCE;
 
 export const formatPence = (p: number) => `£${(p / 100).toFixed(2)}`;
+
+export const DELIVERY_TIMES =
+  "Orders take 1–2 working days to cut and check. Order before 1pm and we start your order the same working day. Once cut, keys are sent by next working day delivery.";

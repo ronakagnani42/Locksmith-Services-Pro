@@ -1,21 +1,18 @@
-import { KEY_PRODUCTS, DELIVERY_PENCE, findKeyProduct, formatPence } from "../src/data/keyProducts.js";
+import {
+  DELIVERY_PENCE, KEY_PRICE_PENCE, KEY_NET_PENCE, MAX_KEYS, ORDER_PATH, findKeyType, formatPence, orderTotalPence,
+} from "../src/data/keyProducts.js";
 import { json, env, escapeHtml, siteOrigin, SHOP_EMAIL } from "./_lib/http.js";
 import { stripe } from "./_lib/stripe.js";
 import { sendEmail, table, type Attachment } from "./_lib/email.js";
 
-type Photo = { name: string; kind: "key" | "proof"; data: string /* base64 jpeg */ };
+type Photo = { name: string; kind: "card" | "id"; data: string /* base64 jpeg */ };
 type OrderBody = {
-  productId: string;
+  keyNumber: string;
+  systemName: string;
+  keyType: string;
   quantity: number;
-  keyCode?: string;
-  vehicleMake?: string;
-  vehicleModel?: string;
-  vehicleYear?: string;
-  vehicleReg?: string;
-  lockDetails?: string;
   notes?: string;
-  restricted?: boolean;
-  ownershipConfirmed?: boolean;
+  keyholderConfirmed: boolean;
   name: string;
   email: string;
   phone: string;
@@ -27,7 +24,7 @@ const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0
 
 /** GET /api/checkout → whether online ordering is switched on. */
 export function GET() {
-  return json({ enabled: Boolean(env("STRIPE_SECRET_KEY")), products: KEY_PRODUCTS.map((p) => p.id) });
+  return json({ enabled: Boolean(env("STRIPE_SECRET_KEY")) });
 }
 
 /** POST /api/checkout → validates the order, emails the shop, returns a Stripe Checkout URL. */
@@ -41,50 +38,39 @@ export async function POST(request: Request) {
     return json({ error: "Invalid request" }, 400);
   }
 
-  const product = findKeyProduct(str(body.productId));
+  const keyNumber = str(body.keyNumber, 40);
+  const systemName = str(body.systemName, 120);
+  const keyType = findKeyType(str(body.keyType));
   const quantity = Math.floor(Number(body.quantity));
   const name = str(body.name, 100);
   const email = str(body.email, 200);
   const phone = str(body.phone, 30);
+  const notes = str(body.notes, 500);
   const photos = (Array.isArray(body.photos) ? body.photos : []).slice(0, 6);
-  const keyCode = str(body.keyCode, 40);
   const errors: string[] = [];
 
-  if (!product) errors.push("Choose a product");
-  if (product && (!quantity || quantity < 1 || quantity > product.maxQty)) errors.push("Choose a valid quantity");
+  if (!keyNumber) errors.push("Enter the key number from your security card");
+  if (!systemName) errors.push("Enter the system or site name");
+  if (!keyType) errors.push("Choose the key type");
+  if (!quantity || quantity < 1 || quantity > MAX_KEYS) errors.push("Choose a valid quantity");
+  if (!photos.some((p) => p.kind === "card")) errors.push("Add a photo of your security card");
+  if (!photos.some((p) => p.kind === "id")) errors.push("Add the keyholder's photo ID");
+  if (!body.keyholderConfirmed) errors.push("Confirm you are the registered keyholder or have their permission");
   if (name.length < 2) errors.push("Enter your name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Enter a valid email");
   if (phone.replace(/\D/g, "").length < 10) errors.push("Enter a valid phone number");
-  if (!body.acceptTerms) errors.push("Accept the terms and refund policy");
-  if (product?.vehicle && (!str(body.vehicleMake) || !str(body.vehicleModel) || !str(body.vehicleYear) || !str(body.vehicleReg)))
-    errors.push("Enter the vehicle make, model, year and registration");
-  if (!keyCode && !photos.some((p) => p.kind === "key") && !product?.vehicle)
-    errors.push("Enter the key code or add a photo of the key");
-  if (body.restricted && (!body.ownershipConfirmed || !photos.some((p) => p.kind === "proof")))
-    errors.push("Restricted keys need proof of ownership");
-  if (product?.vehicle && !photos.some((p) => p.kind === "proof"))
-    errors.push("Car keys need proof of ownership (V5C and photo ID)");
+  if (!body.acceptTerms) errors.push("Accept the terms, refund and privacy policy");
   if (photos.some((p) => typeof p.data !== "string" || p.data.length > 1_500_000)) errors.push("A photo is too large");
-  if (errors.length || !product) return json({ error: errors.join(". ") }, 400);
+  if (errors.length || !keyType) return json({ error: errors.join(". ") }, 400);
 
   const orderRef = `IL-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const origin = siteOrigin(request);
-
-  const vehicle = product.vehicle
-    ? `${str(body.vehicleMake)} ${str(body.vehicleModel)} (${str(body.vehicleYear)}), reg ${str(body.vehicleReg, 10).toUpperCase()}`
-    : "";
-  const details = [
-    keyCode && `Key code: ${keyCode}`,
-    vehicle && `Vehicle: ${vehicle}`,
-    str(body.lockDetails) && `Lock: ${str(body.lockDetails)}`,
-    body.restricted && "Restricted key (proof supplied)",
-    str(body.notes, 300) && `Notes: ${str(body.notes, 300)}`,
-  ]
-    .filter(Boolean)
-    .join(" | ")
-    .slice(0, 490);
-
-  const metadata = { order_ref: orderRef, product: product.id, quantity: String(quantity), details, customer_phone: phone };
+  const itemName = `ABS master series ${keyType.name.toLowerCase()}`;
+  const details = `Key no. ${keyNumber} | System: ${systemName}${notes ? ` | Notes: ${notes}` : ""}`.slice(0, 490);
+  const metadata = {
+    order_ref: orderRef, key_type: keyType.id, key_number: keyNumber, system_name: systemName.slice(0, 120),
+    quantity: String(quantity), notes: notes.slice(0, 490), customer_phone: phone,
+  };
 
   let session: { id: string; url: string };
   try {
@@ -97,8 +83,11 @@ export async function POST(request: Request) {
           quantity,
           price_data: {
             currency: "gbp",
-            unit_amount: product.pricePence,
-            product_data: { name: product.name, description: details || product.description },
+            unit_amount: KEY_PRICE_PENCE,
+            product_data: {
+              name: itemName,
+              description: `${formatPence(KEY_NET_PENCE)} + VAT each. Key no. ${keyNumber}, ${systemName}`.slice(0, 490),
+            },
           },
         },
       ],
@@ -107,7 +96,7 @@ export async function POST(request: Request) {
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            display_name: "Tracked UK delivery",
+            display_name: "Next working day delivery (inc. VAT)",
             fixed_amount: { amount: DELIVERY_PENCE, currency: "gbp" },
           },
         },
@@ -115,12 +104,12 @@ export async function POST(request: Request) {
       phone_number_collection: { enabled: true },
       adaptive_pricing: { enabled: false },
       custom_text: {
-        submit: { message: `Order ${orderRef}. By paying you agree to our terms and refund policy: ${origin}/terms` },
+        submit: { message: `Order ${orderRef}. All prices include VAT. By paying you agree to our terms, refund and privacy policy: ${origin}/terms` },
       },
       metadata,
-      payment_intent_data: { metadata, description: `${orderRef} ${product.name} x${quantity}` },
-      success_url: `${origin}/order-keys/thank-you?ref=${orderRef}`,
-      cancel_url: `${origin}/order-keys?cancelled=1`,
+      payment_intent_data: { metadata, description: `${orderRef} ${itemName} x${quantity}` },
+      success_url: `${origin}${ORDER_PATH}/thank-you?ref=${orderRef}`,
+      cancel_url: `${origin}${ORDER_PATH}?cancelled=1`,
     });
   } catch (e) {
     console.error(e);
@@ -129,23 +118,24 @@ export async function POST(request: Request) {
 
   // Photos can't be stored in Stripe, so send them to the shop now, before payment.
   const attachments: Attachment[] = photos.map((p, i) => ({
-    filename: `${orderRef}-${p.kind}-${i + 1}.jpg`,
+    filename: `${orderRef}-${p.kind === "card" ? "security-card" : "photo-id"}-${i + 1}.jpg`,
     content: p.data,
   }));
   await sendEmail({
     to: SHOP_EMAIL(),
     replyTo: email,
-    subject: `Key order ${orderRef} started (awaiting payment): ${product.name} x${quantity}`,
+    subject: `ABS key order ${orderRef} started (awaiting payment): ${keyType.name} x${quantity}`,
     html:
-      `<p>A customer has started a key order. You'll get a second email when it's <b>paid</b>. Photos are attached.</p>` +
+      `<p>A customer has started an ABS master key order. You'll get a second email when it's <b>paid</b>. ` +
+      `The security card photo and photo ID are attached. Delete the photo ID once the order is complete (see the privacy policy).</p>` +
       table([
         ["Order", orderRef],
-        ["Product", `${escapeHtml(product.name)} x${quantity} (${formatPence(product.pricePence * quantity)} + delivery)`],
-        ["Key code", escapeHtml(keyCode)],
-        ["Vehicle", escapeHtml(vehicle)],
-        ["Lock details", escapeHtml(str(body.lockDetails))],
-        ["Restricted key", body.restricted ? "Yes, owner declaration ticked and proof attached" : undefined],
-        ["Notes", escapeHtml(str(body.notes, 1000))],
+        ["Key type", `${escapeHtml(keyType.name)} x${quantity}`],
+        ["Key number", escapeHtml(keyNumber)],
+        ["System or site", escapeHtml(systemName)],
+        ["Total", `${formatPence(orderTotalPence(quantity))} inc. VAT and delivery`],
+        ["Keyholder confirmation", "Ticked"],
+        ["Notes", escapeHtml(notes)],
         ["Name", escapeHtml(name)],
         ["Email", escapeHtml(email)],
         ["Phone", escapeHtml(phone)],

@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/order-keys",
+      "destination": "/order-abs-master-keys",
+      "permanent": true
+    },
+    {
+      "source": "/order-keys/:path*",
+      "destination": "/order-abs-master-keys/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
@@ -79,14 +91,14 @@
       "destination": "/_p/london/contact/index.html"
     },
     {
-      "source": "/order-keys",
+      "source": "/order-abs-master-keys",
       "has": [
         {
           "type": "host",
           "value": "(.*)ilocksmiths\\.london"
         }
       ],
-      "destination": "/_p/london/order-keys/index.html"
+      "destination": "/_p/london/order-abs-master-keys/index.html"
     },
     {
       "source": "/terms",
@@ -97,6 +109,16 @@
         }
       ],
       "destination": "/_p/london/terms/index.html"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*)ilocksmiths\\.london"
+        }
+      ],
+      "destination": "/_p/london/privacy/index.html"
     },
     {
       "source": "/areas",
@@ -379,12 +401,16 @@
       "destination": "/_p/uk/contact/index.html"
     },
     {
-      "source": "/order-keys",
-      "destination": "/_p/uk/order-keys/index.html"
+      "source": "/order-abs-master-keys",
+      "destination": "/_p/uk/order-abs-master-keys/index.html"
     },
     {
       "source": "/terms",
       "destination": "/_p/uk/terms/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/_p/uk/privacy/index.html"
     },
     {
       "source": "/areas",
