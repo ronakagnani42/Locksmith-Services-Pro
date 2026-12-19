@@ -30,9 +30,10 @@ export function Footer() {
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link href="/areas" className="hover:text-white transition-colors">Areas We Cover</Link></li>
               <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
-              <li><Link href="/order-keys" className="hover:text-white transition-colors">Order Keys Online</Link></li>
+              <li><Link href="/order-abs-master-keys" className="hover:text-white transition-colors">Order ABS Master Keys</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
               <li><Link href="/terms" className="hover:text-white transition-colors">Terms &amp; Refunds</Link></li>
+              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
 

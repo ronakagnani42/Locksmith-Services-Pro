@@ -1,33 +1,38 @@
 import { CONTACT } from "@/config/contact";
+import { COMPANY } from "@/config/company";
+import { DELIVERY_PENCE, DELIVERY_TIMES, KEY_NET_PENCE, KEY_PRICE_PENCE, formatPence } from "@/data/keyProducts";
 import { usePageTitle } from "@/hooks/use-page-title";
+import { CompanyDetails, LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 
 // NOTE: plain-English starting point. The business should review it (ideally with a solicitor).
-const sections: { h: string; p: string[] }[] = [
-  { h: "Who we are", p: [`iLocksmiths, London. Email ${CONTACT.email}, phone ${CONTACT.phoneDisplay}.`] },
+const sections: LegalSection[] = [
+  { h: "Who we are", p: [`These terms are between you and ${COMPANY.legalName} ("iLocksmiths", "we", "us").`, <CompanyDetails />] },
   {
-    h: "Online key orders",
+    h: "ABS master key orders",
     p: [
-      "When you order a key, fob or cylinder online, you pay through Stripe. Your order is accepted once we've checked your details and photos. If we can't make the item from the information you've sent, we'll contact you, and if we still can't make it we'll refund you in full.",
-      "Prices include VAT where it applies. Delivery is charged as shown at checkout.",
+      "We only supply keys online for ABS master series systems installed by iLocksmiths. We don't sell other keys online.",
+      `Each key costs ${formatPence(KEY_NET_PENCE)} + VAT (${formatPence(KEY_PRICE_PENCE)}). Delivery is ${formatPence(DELIVERY_PENCE)} including VAT per order. The total you pay is shown before you pay.`,
+      "You pay through Stripe when you order. Your order is accepted once we've checked it against our records.",
     ],
   },
   {
-    h: "Proof of ownership and restricted keys",
+    h: "Restricted keys and keyholder checks",
     p: [
-      "Restricted and registered keys, and all car keys, are only supplied to the owner or someone with the owner's written permission. We'll ask for proof such as a key security card, a V5C logbook and photo ID. We may refuse or cancel any order where we can't confirm ownership, and we'll refund you in full.",
-      "We use these documents only to verify your order and delete them once the order is complete, unless the law requires us to keep them.",
+      "All ABS master series keys are restricted. We only supply them to the registered keyholder for the system, or to someone with the keyholder's written permission.",
+      "To order, you must give the key number from the security card, the system or site name, the key type, a photo of the security card and the keyholder's photo ID, and confirm you are the keyholder or have their permission.",
+      "If the details don't match our records, or we can't confirm you are entitled to the keys, we'll contact you. If we still can't confirm it, we'll cancel the order and refund you in full.",
+      "If you've lost your security card, you can't order online. Please contact us.",
     ],
   },
   {
     h: "Delivery",
-    p: ["We send orders by tracked UK delivery once they're made. We'll tell you if there's a delay. Risk passes to you when the item is delivered."],
+    p: [DELIVERY_TIMES, "Keys are delivery only, to a UK address. We don't offer collection. Risk passes to you when the keys are delivered."],
   },
   {
     h: "Cancellations and refunds",
     p: [
-      "Keys, fobs and cylinders are cut, coded or programmed to your specification. Under the Consumer Contracts Regulations 2013, made-to-order items can't be returned just because you've changed your mind once we've started making them. You can cancel for a full refund until we start work on your order.",
-      "If an item is faulty, doesn't work with the lock or vehicle details you gave us, or isn't as described, your rights under the Consumer Rights Act 2015 apply. Contact us within 30 days and we'll recut, reprogramme, replace or refund it. Please keep the item and its packaging and send us a photo or video showing the problem.",
-      "We aren't responsible for keys that don't work because the code, photo or vehicle details supplied were wrong, but we'll always try to help put it right.",
+      "Keys are cut to order for your system. Under the Consumer Contracts Regulations 2013, made-to-order items can't be returned just because you've changed your mind once we've started cutting them. You can cancel for a full refund until we start work on your order.",
+      "If a key is faulty or doesn't work in your lock, your rights under the Consumer Rights Act 2015 apply. Contact us within 30 days and we'll recut, replace or refund it. Please keep the key and send us a photo or video showing the problem.",
       "Refunds go back to the card you paid with, usually within 5–10 working days.",
     ],
   },
@@ -35,27 +40,11 @@ const sections: { h: string; p: string[] }[] = [
     h: "Call-outs and installations",
     p: ["For locksmith call-outs and gate or door installations, we agree a price with you before work starts. Any parts we fit come with the manufacturer's warranty and our workmanship guarantee."],
   },
-  {
-    h: "Your information",
-    p: ["We use your details only to process your order or enquiry and to contact you about it. Card payments are handled by Stripe; we never see or store your full card number."],
-  },
+  { h: "Your information", p: ["How we use your details, including photo ID, is explained in our privacy policy."] },
   { h: "Complaints", p: [`If something isn't right, contact us at ${CONTACT.email} or ${CONTACT.phoneDisplay} and we'll do our best to fix it quickly.`] },
 ];
 
 export default function Terms() {
-  usePageTitle("Terms & Refund Policy", "Terms of sale, refund policy and proof-of-ownership rules for iLocksmiths key orders and services.");
-  return (
-    <div className="w-full bg-zinc-950 min-h-screen pt-12 pb-32">
-      <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white mb-4">TERMS &amp; <span className="text-zinc-500">REFUNDS.</span></h1>
-        <p className="text-zinc-500 mb-12">Last updated December 2026</p>
-        {sections.map((s) => (
-          <section key={s.h} className="mb-10">
-            <h2 className="text-2xl font-bold text-white mb-3">{s.h}</h2>
-            {s.p.map((t, i) => <p key={i} className="text-zinc-400 leading-relaxed mb-3">{t}</p>)}
-          </section>
-        ))}
-      </div>
-    </div>
-  );
+  usePageTitle("Terms & Refund Policy", "Terms of sale, refund policy and keyholder checks for iLocksmiths ABS master key orders and services.");
+  return <LegalPage title="TERMS &" accent="REFUNDS." sections={sections} other={{ href: "/privacy", label: "Privacy policy" }} />;
 }
